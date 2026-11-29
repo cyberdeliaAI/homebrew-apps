@@ -211,6 +211,30 @@ For Windows, Linux desktop or standalone Mac downloads, use
 The [ibfetch README](https://github.com/cyberdeliaAI/ibfetch#readme) explains file
 metadata limitations, NAS output, work folders and safe resume.
 
+## Install Kladje on macOS
+
+```sh
+brew install --cask cyberdeliaAI/apps/kladje
+```
+
+Homebrew verifies the SHA-256 of the universal disk image from
+[Kladje releases](https://github.com/cyberdeliaAI/kladje/releases) and installs
+**Kladje.app** in Applications. Kladje is a calm Markdown editor for Apple Silicon
+and Intel Macs; the app is Developer ID signed and notarized by Apple.
+
+Kladje updates itself: **Check for Updates…** in the Kladje menu downloads,
+verifies and installs a new version, so `brew upgrade` leaves it alone. To have
+Homebrew replace it anyway, quit Kladje and run:
+
+```sh
+brew upgrade --cask --greedy cyberdeliaAI/apps/kladje
+```
+
+If you already installed Kladje manually, quit it and move the existing app aside
+before installing with Homebrew. Documents stay where you saved them. Settings and
+draft recovery in `~/Library/Application Support/app.kladje.editor` are removed
+only by `brew uninstall --zap`.
+
 ## Available apps
 
 | Cask | Description | Platforms |
@@ -220,11 +244,13 @@ metadata limitations, NAS output, work folders and safe resume.
 | `tagcast-lite` | Lightweight, read-only iBroadcast player | macOS, Apple Silicon and Intel |
 | `cardwright` | Character card editor, lorebooks and AI-assisted drafting | macOS, Apple Silicon and Intel |
 | `rockbox-library-manager` | Music library, artwork and tag manager for Rockbox and PodBox | macOS, Apple Silicon and Intel |
+| `kladje` | Calm Markdown editor with live preview; updates itself | macOS, universal (Apple Silicon and Intel) |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
-[Tagcast Lite](https://github.com/cyberdeliaAI/tagcast-lite/releases/latest) or
-[Rockbox Library Manager](https://github.com/cyberdeliaAI/rockbox-library-manager/releases/latest).
+[Tagcast Lite](https://github.com/cyberdeliaAI/tagcast-lite/releases/latest),
+[Rockbox Library Manager](https://github.com/cyberdeliaAI/rockbox-library-manager/releases/latest) or
+[Kladje](https://github.com/cyberdeliaAI/kladje/releases).
 
 ## Maintain this tap
 
@@ -234,6 +260,12 @@ optionally enter the current latest stable tag. An unchanged manual run still
 tests installation and publishing access without creating a release or commit.
 See its [publishing guide](https://github.com/cyberdeliaAI/rockbox-library-manager/blob/main/docs/native-builds.md#automatic-homebrew-publishing)
 for verification, concurrent-edit protection and deploy-key rotation.
+
+Kladje is updated by the **Update Homebrew tap** workflow in the Kladje
+repository when a release is published, also for previews. It verifies the
+universal disk image against GitHub's digest, checks the cask on both runner
+architectures and installs it before pushing. To retry, run that workflow on
+`main` with the release tag.
 
 For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both macOS archives:
 
@@ -247,7 +279,8 @@ For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both
 5. Test installation and the app/CLI with temporary settings, then commit the
    cask update. CI checks the cask style and definition.
 
-Each cask uses GitHub's latest stable release for `brew livecheck`. It does not
+Each cask uses GitHub's latest stable release for `brew livecheck`, except
+Kladje, whose releases are previews until 1.0 and are found through its tags. It does not
 silently update its version or checksums, and it never disables Gatekeeper or
 removes quarantine attributes.
 
@@ -256,8 +289,9 @@ downloads. Report Cardwright issues in the
 [Cardwright repository](https://github.com/cyberdeliaAI/Cardwright/issues). Report other application issues in the
 [Tagcast repository](https://github.com/cyberdeliaAI/tagcast/issues), the
 [Tagcast Lite repository](https://github.com/cyberdeliaAI/tagcast-lite/issues), the
-[ibfetch repository](https://github.com/cyberdeliaAI/ibfetch/issues) or the
-[Rockbox Library Manager repository](https://github.com/cyberdeliaAI/rockbox-library-manager/issues).
+[ibfetch repository](https://github.com/cyberdeliaAI/ibfetch/issues), the
+[Rockbox Library Manager repository](https://github.com/cyberdeliaAI/rockbox-library-manager/issues) or the
+[Kladje repository](https://github.com/cyberdeliaAI/kladje/issues).
 
 ## License
 
