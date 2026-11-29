@@ -56,6 +56,19 @@ jobs:
           version=$(brew info --cask --json=v2 "$token" | python3 -c 'import json, sys; print(json.load(sys.stdin)["casks"][0]["version"])')
           test "$("$app/Contents/MacOS/tagcast-player" --version)" = "tagcast-player $version"
           brew uninstall --cask "$token"
+      - name: Install and check Kladje
+        shell: bash
+        run: |
+          token=cyberdeliaAI/apps/kladje
+          brew install --cask --no-ask --appdir="$RUNNER_TEMP/apps" "$token"
+          app="$RUNNER_TEMP/apps/Kladje.app"
+          # The notarization ticket is stapled to the disk image; Gatekeeper
+          # confirms the app's notarization online.
+          codesign --verify --deep --strict "$app"
+          spctl --assess --type execute "$app"
+          version=$(brew info --cask --json=v2 "$token" | python3 -c 'import json, sys; print(json.load(sys.stdin)["casks"][0]["version"])')
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$version"
+          brew uninstall --cask "$token"
       - name: Install and check Scene Director
         shell: bash
         run: |
