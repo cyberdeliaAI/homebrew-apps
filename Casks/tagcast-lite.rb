@@ -1,13 +1,13 @@
 cask "tagcast-lite" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.6.0"
-  sha256 arm:   "1865b3b4786b57a7fd31d83d85819e190937d9c5c4af539d3cda941c7066ef71",
-         intel: "bea13a292d79cfb0eb3e45fc2a20d57daafb31365522562d780b5ae2d58abaf1"
+  version "0.7.0"
+  sha256 arm:   "d962015ce5d6f32e623cd02fae23d173738b5cd95d38bf9b1afee68edb907129",
+         intel: "a23cab68b2e1806b1ed735b84b0855d116b4f60bf5b4de593c57265e6eb17ad6"
 
   url "https://github.com/cyberdeliaAI/tagcast-lite/releases/download/v#{version}/tagcast-lite-#{version}-macos-#{arch}.zip"
   name "Tagcast Lite"
-  desc "Lightweight, read-only iBroadcast player"
+  desc "Lightweight desktop player for iBroadcast"
   homepage "https://github.com/cyberdeliaAI/tagcast-lite"
 
   livecheck do
