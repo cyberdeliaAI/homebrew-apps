@@ -1,0 +1,85 @@
+name: Verify ibfetch 1.8.4
+on:
+  push:
+    branches: [verify/ibfetch-1.8.4]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: deac14e9f0c04069e7431c6637f5756046c8bdeb
+          persist-credentials: false
+      - name: Make the checked-out tap available to Homebrew
+        run: |
+          tap_parent="$(brew --repository)/Library/Taps/cyberdeliaai"
+          mkdir -p "$tap_parent"
+          ln -s "$GITHUB_WORKSPACE" "$tap_parent/homebrew-apps"
+      - name: Check and trust ibfetch definitions
+        run: |
+          if brew help trust >/dev/null 2>&1; then
+            brew trust --cask cyberdeliaAI/apps/ibfetch
+            brew trust --formula cyberdeliaAI/apps/ibfetch
+          fi
+          brew style Casks/ibfetch.rb Formula/ibfetch.rb
+          brew audit --cask --skip-style --arch all cyberdeliaAI/apps/ibfetch
+      - name: Install and check ibfetch desktop
+        shell: bash
+        run: |
+          export IBFETCH_HOME="$RUNNER_TEMP/ibfetch-home"
+          mkdir -p "$IBFETCH_HOME"
+          printf '%s\n' '{"auto_updates":false}' > "$IBFETCH_HOME/app-settings.json"
+          brew install --cask --no-ask --appdir="$RUNNER_TEMP/apps" cyberdeliaAI/apps/ibfetch
+          app="$RUNNER_TEMP/apps/ibfetch.app"
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")
+          test "$version" = "1.8.4"
+          test "$(ibfetch-cli --version)" = "ibfetch $version"
+          ibfetch-cli get --help
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os, signal, subprocess, time, urllib.request
+
+          exe = Path(os.environ["RUNNER_TEMP"]) / "apps/ibfetch.app/Contents/MacOS/ibfetch"
+          with subprocess.Popen([exe], stdout=subprocess.DEVNULL) as desktop:
+              try:
+                  time.sleep(3)
+                  assert desktop.poll() is None, "Native window exited during startup"
+              finally:
+                  desktop.terminate()
+                  desktop.wait(timeout=10)
+
+          with subprocess.Popen(["ibfetch-cli", "gui", "--no-browser", "--port", "0"],
+                                stdout=subprocess.PIPE, text=True) as browser:
+              try:
+                  browser.stdout.readline()
+                  url = browser.stdout.readline().strip()
+                  assert url.startswith("http://127.0.0.1:")
+                  with urllib.request.urlopen(url, timeout=5) as response:
+                      assert "<title>ibfetch</title>" in response.read().decode()
+              finally:
+                  browser.send_signal(signal.SIGINT)
+                  browser.wait(timeout=10)
+          PYTHON
+          brew uninstall --cask cyberdeliaAI/apps/ibfetch
+      - name: Audit and test ibfetch formula
+        shell: bash
+        run: |
+          export IBFETCH_HOME="$RUNNER_TEMP/ibfetch-formula-home"
+          brew audit --formula --skip-style cyberdeliaAI/apps/ibfetch
+          brew install --formula cyberdeliaAI/apps/ibfetch
+          brew test cyberdeliaAI/apps/ibfetch
+          brew uninstall --formula cyberdeliaAI/apps/ibfetch
