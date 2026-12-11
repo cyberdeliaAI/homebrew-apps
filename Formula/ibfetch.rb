@@ -1,8 +1,8 @@
 class Ibfetch < Formula
   desc "Download selected music from your iBroadcast library"
   homepage "https://github.com/cyberdeliaAI/ibfetch"
-  url "https://github.com/cyberdeliaAI/ibfetch/archive/refs/tags/v1.8.3.tar.gz"
-  sha256 "1e88af45ace28a54fdcd99fd94e343ad789e03c1534084619d1074c40f4e3214"
+  url "https://github.com/cyberdeliaAI/ibfetch/archive/refs/tags/v1.8.4.tar.gz"
+  sha256 "bd64a20a9f4dc3a04c7a1c911af772cf541dbe9041163fd98a7f8c940f740280"
   license "MIT"
 
   depends_on "rust" => :build

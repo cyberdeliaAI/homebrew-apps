@@ -1,9 +1,9 @@
 cask "ibfetch" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.8.3"
-  sha256 arm:   "e9f70f2381256382e457f5eee945696de8ae643ba7838f59740c3b8c42180853",
-         intel: "6e923fdaca6f5bc89d6e58ed4154b51be08657b68c7b73977cb49676e2b23896"
+  version "1.8.4"
+  sha256 arm:   "1b9f2fd26b51c1c2b308c824685e19c2871ee4fb88fc8dca40203ec7c240d405",
+         intel: "ed57b1332314c786f612cca46cac46693a59320132d5bb441d41dfa2dbe16ab8"
 
   url "https://github.com/cyberdeliaAI/ibfetch/releases/download/v#{version}/ibfetch-#{version}-macos-#{arch}.zip"
   name "ibfetch"
