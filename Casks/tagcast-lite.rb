@@ -1,9 +1,9 @@
 cask "tagcast-lite" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.7.1"
-  sha256 arm:   "81d88c3c08cbeeb82be68a2889c066de3c835d78b2a42eb0a0de4b72a2b900dd",
-         intel: "dcc05250e851294881d7b023095ffdda257e58bfd8935916d5c03603099d2b9a"
+  version "0.8.0"
+  sha256 arm:   "05d4c7e4a2f733e112b26e30be0f2cf3f5458aa569ac84ae54b9b01cda786fa8",
+         intel: "c1e0103c37db8ff654e7363ad6a399079967ac48e8b075ef5b59955baff8e19d"
 
   url "https://github.com/cyberdeliaAI/tagcast-lite/releases/download/v#{version}/tagcast-lite-#{version}-macos-#{arch}.zip"
   name "Tagcast Lite"
