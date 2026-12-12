@@ -1,6 +1,6 @@
 cask "kladje" do
-  version "0.6.1"
-  sha256 "09d653006a2f3af35090c5e49416dc56d2bc485d3b265cb1c9e84c7c380020e2"
+  version "0.7.0"
+  sha256 "33daa6edf0dce9a8ffa176ae17c3bcfb8b858d680da000e59931b53cae87f6cd"
 
   url "https://github.com/cyberdeliaAI/kladje/releases/download/v#{version}/Kladje_#{version}_universal.dmg"
   name "Kladje"
