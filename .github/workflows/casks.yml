@@ -158,6 +158,8 @@ jobs:
           PYTHON
           brew uninstall --cask cyberdeliaAI/apps/ibfetch
       - name: Audit and test ibfetch formula
+        # Homebrew has no bottles for Intel anymore, so this build takes too long there.
+        if: matrix.os != 'macos-15-intel'
         shell: bash
         run: |
           export IBFETCH_HOME="$RUNNER_TEMP/ibfetch-formula-home"
