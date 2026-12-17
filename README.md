@@ -235,6 +235,32 @@ before installing with Homebrew. Documents stay where you saved them. Settings a
 draft recovery in `~/Library/Application Support/app.kladje.editor` are removed
 only by `brew uninstall --zap`.
 
+## Install Tweeblad on macOS
+
+```sh
+brew install --cask cyberdeliaAI/apps/tweeblad
+```
+
+Homebrew verifies the SHA-256 of the universal archive from
+[Tweeblad releases](https://github.com/cyberdeliaAI/tweeblad-releases/releases) and
+installs **Tweeblad.app** in Applications. Tweeblad is a personal agenda that works
+like a paper one: appointments on the left page, tasks and notes on the right. It
+runs on macOS 14 Sonoma or newer, on Apple Silicon and Intel, and is Developer ID
+signed and notarized by Apple.
+
+Tweeblad updates itself: **Check for Updates…** in the Tweeblad menu downloads,
+verifies and installs a new version, so `brew upgrade` leaves it alone. To have
+Homebrew replace it anyway, quit Tweeblad and run:
+
+```sh
+brew upgrade --cask --greedy cyberdeliaAI/apps/tweeblad
+```
+
+If you already installed Tweeblad manually, quit it and move the existing app aside
+before installing with Homebrew. Your agenda in
+`~/Library/Application Support/app.organizer.desktop` survives upgrades and
+uninstalling; no `zap` cleanup is defined.
+
 ## Available apps
 
 | Cask | Description | Platforms |
@@ -245,6 +271,7 @@ only by `brew uninstall --zap`.
 | `cardwright` | Character card editor, lorebooks and AI-assisted drafting | macOS, Apple Silicon and Intel |
 | `rockbox-library-manager` | Music library, artwork and tag manager for Rockbox and PodBox | macOS, Apple Silicon and Intel |
 | `kladje` | Calm Markdown editor with live preview; updates itself | macOS, universal (Apple Silicon and Intel) |
+| `tweeblad` | Personal agenda that works like a paper one; updates itself | macOS, universal (Apple Silicon and Intel) |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
@@ -266,6 +293,9 @@ repository when a release is published, also for previews. It verifies the
 universal disk image against GitHub's digest, checks the cask on both runner
 architectures and installs it before pushing. To retry, run that workflow on
 `main` with the release tag.
+
+Tweeblad has one universal archive, so its cask has a single `sha256`. Update
+`version` and `sha256` by hand after each release, with the steps below.
 
 For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both macOS archives:
 
