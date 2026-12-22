@@ -1,6 +1,6 @@
 cask "tweeblad" do
-  version "0.3.0"
-  sha256 "3dceb89d92f567682d47f40989c6fc3bf8ba8d4efa91dd526d8b6906a6edc8f3"
+  version "0.4.0"
+  sha256 "2f4355ca0fc694d40a79387022ae24a2eacf3be0578ea717b20dcf685efaff33"
 
   url "https://github.com/cyberdeliaAI/tweeblad-releases/releases/download/v#{version}/Tweeblad-#{version}-macOS.zip"
   name "Tweeblad"
