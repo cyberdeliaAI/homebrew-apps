@@ -242,6 +242,30 @@ before installing with Homebrew. Your agenda in
 `~/Library/Application Support/app.organizer.desktop` survives upgrades and
 uninstalling; no `zap` cleanup is defined.
 
+## Install Sprokkel on macOS
+
+```sh
+brew install --cask cyberdeliaAI/apps/sprokkel
+```
+
+Homebrew verifies the SHA-256 of the archive from
+[Sprokkel releases](https://github.com/cyberdeliaAI/sprokkel-releases/releases) and
+installs **Sprokkel.app** in Applications. Sprokkel collects the pictures of a website
+in a folder, one careful page at a time. It is a beta. It needs a Mac with Apple
+Silicon and macOS 26 Tahoe or newer, and is Developer ID signed and notarized by Apple.
+
+Sprokkel does not look for new versions by itself. Quit it before upgrading:
+
+```sh
+brew update
+brew upgrade --cask cyberdeliaAI/apps/sprokkel
+```
+
+If you already installed Sprokkel manually, quit it and move the existing app aside
+before installing with Homebrew. Your projects and rules in
+`~/Library/Application Support/Sprokkel` survive upgrades and uninstalling, and
+downloaded files stay in their own folders; no `zap` cleanup is defined.
+
 ## Available apps
 
 | Cask | Description | Platforms |
@@ -253,6 +277,7 @@ uninstalling; no `zap` cleanup is defined.
 | `rockbox-library-manager` | Music library, artwork and tag manager for Rockbox and PodBox | macOS, Apple Silicon and Intel |
 | `kladje` | Calm Markdown editor with live preview; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `tweeblad` | Personal agenda that works like a paper one; updates itself | macOS, universal (Apple Silicon and Intel) |
+| `sprokkel` | Collects the pictures of a website in a folder (beta) | macOS 26 or newer, Apple Silicon |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
@@ -277,6 +302,10 @@ architectures and installs it before pushing. To retry, run that workflow on
 
 Tweeblad has one universal archive, so its cask has a single `sha256`. Update
 `version` and `sha256` by hand after each release, with the steps below.
+
+Sprokkel has one archive, for Apple Silicon. `tools/release.sh` in its own repository
+makes the cask of a new version. Its installation is checked in a job of its own,
+because it needs macOS 26.
 
 For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both macOS archives:
 
