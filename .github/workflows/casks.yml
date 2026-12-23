@@ -196,6 +196,8 @@ jobs:
           spctl --assess --type execute "$app"
           version=$(brew info --cask --json=v2 "$token" | python3 -c 'import json, sys; print(json.load(sys.stdin)["casks"][0]["version"])')
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$version"
+          # Nobody is here to answer "downloaded from the Internet, open it?".
+          xattr -dr com.apple.quarantine "$app"
           open -n "$app" --args --library="$RUNNER_TEMP/library.sqlite" --rules="$RUNNER_TEMP/rules" --ephemeral-keys --no-notifications
           sleep 15
           pgrep -x Sprokkel
