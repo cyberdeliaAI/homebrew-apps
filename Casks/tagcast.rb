@@ -1,9 +1,9 @@
 cask "tagcast" do
   arch arm: "arm64", intel: "x64"
 
-  version "2.1.0"
-  sha256 arm:   "3eb68f4440b5638dede8e9895d40548fcfc6f004650748203e160e32e90abcfc",
-         intel: "3c0ec233bab175a2031b106ef6d5ae383144372eead36e5c60a146b7f6b565eb"
+  version "2.2.0"
+  sha256 arm:   "484a75b5931433c8db037812b8b24a48ed63ba6bccef6d57156113b10b483cab",
+         intel: "ca7cd3796a50b284438ebab870c0c50ff6ff337e14047504721bc8c57f6776e9"
 
   url "https://github.com/cyberdeliaAI/tagcast/releases/download/v#{version}/tagcast-#{version}-macos-#{arch}.zip"
   name "Tagcast"
