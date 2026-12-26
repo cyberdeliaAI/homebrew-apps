@@ -266,6 +266,31 @@ before installing with Homebrew. Your projects and rules in
 `~/Library/Application Support/Sprokkel` survive upgrades and uninstalling, and
 downloaded files stay in their own folders; no `zap` cleanup is defined.
 
+## Install Boekblok on macOS
+
+```sh
+brew install --cask cyberdeliaAI/apps/boekblok
+```
+
+Homebrew selects the Apple Silicon or Intel disk image from
+[Boekblok releases](https://github.com/cyberdeliaAI/boekblok-releases/releases), verifies
+its SHA-256 and installs **Boekblok.app** in Applications. Boekblok turns Word and
+Markdown manuscripts into EPUB files and checks them, with EPUBCheck included. It is a
+trial version, needs macOS 14 Sonoma or newer, and is Developer ID signed and notarized
+by Apple.
+
+Version 0.1.0 does not look for new versions by itself. Quit Boekblok before upgrading:
+
+```sh
+brew update
+brew upgrade --cask cyberdeliaAI/apps/boekblok
+```
+
+If you already installed Boekblok manually, quit it and move the existing app aside
+before installing with Homebrew. Your books stay in the folders you chose. Settings,
+themes and shared pages in `~/Library/Application Support/app.boekblok.desktop` survive
+upgrades and uninstalling; no `zap` cleanup is defined.
+
 ## Available apps
 
 | Cask | Description | Platforms |
@@ -278,6 +303,7 @@ downloaded files stay in their own folders; no `zap` cleanup is defined.
 | `kladje` | Calm Markdown editor with live preview; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `tweeblad` | Personal agenda that works like a paper one; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `sprokkel` | Collects the pictures of a website in a folder (beta) | macOS 26 or newer, Apple Silicon |
+| `boekblok` | Turns Word and Markdown manuscripts into checked ebooks (trial) | macOS 14 or newer, Apple Silicon and Intel |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
@@ -307,7 +333,10 @@ Sprokkel has one archive, for Apple Silicon. `tools/release.sh` in its own repos
 makes the cask of a new version. Its installation is checked in a job of its own,
 because it needs macOS 26.
 
-For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both macOS archives:
+Boekblok has a disk image for each processor. Its hashes are in the notes of each
+release; follow the steps below. Its installation is checked in a job of its own.
+
+For Tagcast, Tagcast Lite, Cardwright, Boekblok or a manual recovery after publishing both macOS archives:
 
 1. Download both archives and their published checksums from that release.
    Tagcast Lite publishes the hashes together in `SHA256SUMS.txt`.
@@ -320,7 +349,7 @@ For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both
    cask update. CI checks the cask style and definition.
 
 Each cask uses GitHub's latest stable release for `brew livecheck`, except
-Kladje, whose releases are previews until 1.0 and are found through its tags. It does not
+Kladje and Boekblok, whose releases are previews until 1.0 and are found through their tags. It does not
 silently update its version or checksums, and it never disables Gatekeeper or
 removes quarantine attributes.
 
