@@ -11,11 +11,9 @@ cask "boekblok" do
   desc "Turns Word and Markdown manuscripts into checked ebooks"
   homepage "https://boekblok.app/"
 
-  # Boekblok releases are trials until 1.0, so tags are checked instead of the latest release.
   livecheck do
-    url "https://github.com/cyberdeliaAI/boekblok-releases.git"
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
-    strategy :git
+    url :url
+    strategy :github_latest
   end
 
   depends_on macos: :sonoma
