@@ -275,9 +275,8 @@ brew install --cask cyberdeliaAI/apps/boekblok
 Homebrew selects the Apple Silicon or Intel disk image from
 [Boekblok releases](https://github.com/cyberdeliaAI/boekblok-releases/releases), verifies
 its SHA-256 and installs **Boekblok.app** in Applications. Boekblok turns Word and
-Markdown manuscripts into EPUB files and checks them, with EPUBCheck included. It is a
-trial version, needs macOS 14 Sonoma or newer, and is Developer ID signed and notarized
-by Apple.
+Markdown manuscripts into EPUB files and checks them, with EPUBCheck included. It is
+free, needs macOS 14 Sonoma or newer, and is Developer ID signed and notarized by Apple.
 
 Version 0.1.0 does not look for new versions by itself. Quit Boekblok before upgrading:
 
@@ -303,7 +302,7 @@ upgrades and uninstalling; no `zap` cleanup is defined.
 | `kladje` | Calm Markdown editor with live preview; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `tweeblad` | Personal agenda that works like a paper one; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `sprokkel` | Collects the pictures of a website in a folder (beta) | macOS 26 or newer, Apple Silicon |
-| `boekblok` | Turns Word and Markdown manuscripts into checked ebooks (trial) | macOS 14 or newer, Apple Silicon and Intel |
+| `boekblok` | Turns Word and Markdown manuscripts into checked ebooks | macOS 14 or newer, Apple Silicon and Intel |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
