@@ -2,9 +2,9 @@ cask "boekblok" do
   arch arm: "arm64", intel: "x64"
 
   # Verify both disk images locally with tools/release_cask.py before updating either hash.
-  version "0.1.0"
-  sha256 arm:   "82bbd6bb289388ad58df2b6c0a98de181430243169271ad411c050dbf8455a26",
-         intel: "dd7be2d59c4ffa16b1da192b5c1148a5cb2b2c9f5fb666158337761f044f4c45"
+  version "0.2.0"
+  sha256 arm:   "d2c8787679d40fbc00bb220404a7092dbb380845a80db3b828ca8980cbe6186b",
+         intel: "dfd71e4126373e028defd08cbcf15c5e277a0db4e28eb88f90181385dde9a759"
 
   url "https://github.com/cyberdeliaAI/boekblok-releases/releases/download/v#{version}/Boekblok_#{version}_mac-#{arch}.dmg"
   name "Boekblok"
