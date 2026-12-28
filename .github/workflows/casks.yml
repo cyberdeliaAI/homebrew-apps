@@ -3,6 +3,9 @@ name: Validate casks
 on:
   push:
     branches: [main]
+    # The Kladje release command checks and installs this cask on the local Mac.
+    paths-ignore:
+      - Casks/kladje.rb
   pull_request:
   workflow_dispatch:
 

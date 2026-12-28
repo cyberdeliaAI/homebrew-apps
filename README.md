@@ -319,11 +319,13 @@ tests installation and publishing access without creating a release or commit.
 See its [publishing guide](https://github.com/cyberdeliaAI/rockbox-library-manager/blob/main/docs/native-builds.md#automatic-homebrew-publishing)
 for verification, concurrent-edit protection and deploy-key rotation.
 
-Kladje is updated by the **Update Homebrew tap** workflow in the Kladje
-repository when a release is published, also for previews. It verifies the
-universal disk image against GitHub's digest, checks the cask on both runner
-architectures and installs it before pushing. To retry, run that workflow on
-`main` with the release tag.
+The Kladje maintainer publishes from a local Mac. The release command checks
+the public DMG against its SHA-256 digest, audits the cask for both architectures,
+and tests installation in a temporary Homebrew environment. It verifies the
+signature, notarization and version before updating only the version and
+checksum in `Casks/kladje.rb`. Pushes that change only this cask skip the
+shared Actions job. To retry, use the Homebrew-only command in the private
+release guide. Pull requests and manual tap checks still run as usual.
 
 Tweeblad has one universal archive, so its cask has a single `sha256`. Update
 `version` and `sha256` by hand after each release, with the steps below.
@@ -348,7 +350,7 @@ For Tagcast, Tagcast Lite, Cardwright, Boekblok or a manual recovery after publi
    cask update. CI checks the cask style and definition.
 
 Each cask uses GitHub's latest stable release for `brew livecheck`, except
-Kladje and Boekblok, whose releases are previews until 1.0 and are found through their tags. It does not
+Kladje and Boekblok, which use their release tags. It does not
 silently update its version or checksums, and it never disables Gatekeeper or
 removes quarantine attributes.
 
