@@ -1,4 +1,5 @@
 cask "tweeblad" do
+  # One universal ZIP covers both processors. Verify it locally with tools/release_cask.py.
   version "0.4.1"
   sha256 "27234ad11e2db65ccda963aa919c96d39606091b37512920cf2f4daa6644bfe3"
 
