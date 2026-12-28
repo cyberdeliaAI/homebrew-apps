@@ -3,9 +3,11 @@ name: Validate casks
 on:
   push:
     branches: [main]
-    # The Kladje release command checks and installs this cask on the local Mac.
+    # These casks are checked and installed on the release Mac.
     paths-ignore:
       - Casks/kladje.rb
+      - Casks/tweeblad.rb
+      - Casks/boekblok.rb
   pull_request:
   workflow_dispatch:
 
@@ -73,6 +75,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$version"
           brew uninstall --cask "$token"
       - name: Install and check Tweeblad
+        if: github.event_name != 'push'
         shell: bash
         run: |
           token=cyberdeliaAI/apps/tweeblad
@@ -209,7 +212,8 @@ jobs:
           brew uninstall --cask "$token"
 
   boekblok:
-    # In a job of its own, so that it says at once whether Boekblok is what fails.
+    # Normal releases test both disk images locally. Keep optional and PR checks.
+    if: github.event_name != 'push'
     strategy:
       fail-fast: false
       matrix:

@@ -327,17 +327,47 @@ checksum in `Casks/kladje.rb`. Pushes that change only this cask skip the
 shared Actions job. To retry, use the Homebrew-only command in the private
 release guide. Pull requests and manual tap checks still run as usual.
 
-Tweeblad has one universal archive, so its cask has a single `sha256`. Update
-`version` and `sha256` by hand after each release, with the steps below.
-
 Sprokkel has one archive, for Apple Silicon. `tools/release.sh` in its own repository
 makes the cask of a new version. Its installation is checked in a job of its own,
 because it needs macOS 26.
 
-Boekblok has a disk image for each processor. Its hashes are in the notes of each
-release; follow the steps below. Its installation is checked in a job of its own.
+### Tweeblad and Boekblok on the release Mac
 
-For Tagcast, Tagcast Lite, Cardwright, Boekblok or a manual recovery after publishing both macOS archives:
+After publishing the app downloads, run the matching command on a Mac with
+Homebrew, Python 3.11 or newer, Apple command line tools and an authenticated
+GitHub CLI. Use the actual public tag in place of the example. Run the command
+from a checkout of this tap. Omit `--publish` to test without changing GitHub.
+
+```sh
+python3 -B tools/release_cask.py tweeblad v0.4.1 --publish
+python3 -B tools/release_cask.py boekblok v0.1.0 --publish
+```
+
+With a copy of the script installed as `cyberdelia-homebrew`, use that command
+in place of `python3 -B tools/release_cask.py`. To compare the signed build
+outputs too, add `--artifacts DIRECTORY`. For Tweeblad the folder contains the
+universal ZIP. For Boekblok it contains the `mac-arm64` and `mac-x64` folders.
+
+The command checks the latest stable release, the download URLs, byte counts
+and SHA-256 values. It runs Homebrew style and audit checks, verifies the
+Tweeblad app and widget for both architectures or checks both Boekblok disk
+images and their apps. Homebrew installs in a disposable environment on the
+host Mac. The checks include Developer ID, notarization, version and Gatekeeper.
+They leave installed apps and user data alone.
+
+The only GitHub write updates the version and matching checksums in one cask.
+A repeat with the same version and hashes checks the installation again and
+leaves the tap unchanged. A changed recipe needs review before use. After
+reviewing any definition changes, update the corresponding fingerprint in
+`TEMPLATES` using the cask with the version and hash values blanked by `FIELDS`.
+Run `python3 -B tools/test_release_cask.py` for the offline tests.
+
+Pushes limited to the Tweeblad, Boekblok and Kladje casks skip shared CI.
+Pull requests and manual workflow runs retain the installation checks.
+
+### Other apps
+
+For Tagcast, Tagcast Lite, Cardwright or a manual recovery after publishing both macOS archives:
 
 1. Download both archives and their published checksums from that release.
    Tagcast Lite publishes the hashes together in `SHA256SUMS.txt`.
