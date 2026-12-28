@@ -7,7 +7,7 @@ cask "kladje" do
   desc "Calm Markdown editor with live preview"
   homepage "https://kladje.app/"
 
-  # Kladje releases are previews until 1.0, so tags are checked instead of the latest release.
+  # Check the public release tags, including versions published before 1.0.
   livecheck do
     url "https://github.com/cyberdeliaAI/kladje.git"
     regex(/^v?(\d+(?:\.\d+)+)$/i)
