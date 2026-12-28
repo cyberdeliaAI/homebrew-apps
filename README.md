@@ -274,11 +274,13 @@ brew install --cask cyberdeliaAI/apps/boekblok
 
 Homebrew selects the Apple Silicon or Intel disk image from
 [Boekblok releases](https://github.com/cyberdeliaAI/boekblok-releases/releases), verifies
-its SHA-256 and installs **Boekblok.app** in Applications. Boekblok turns Word and
-Markdown manuscripts into EPUB files and checks them, with EPUBCheck included. It is
-free, needs macOS 14 Sonoma or newer, and is Developer ID signed and notarized by Apple.
+its SHA-256 and installs **Boekblok.app** in Applications. Start with Word or Markdown,
+or edit an existing EPUB. Preview your book as you work and validate the exported
+EPUB with the built-in EPUBCheck. Boekblok is free, requires macOS 14 Sonoma or
+later and is signed with Developer ID and notarized by Apple.
 
-Version 0.1.0 does not look for new versions by itself. Quit Boekblok before upgrading:
+From 0.2.0, Boekblok can check for updates. To upgrade with Homebrew, quit
+Boekblok first and run the following commands.
 
 ```sh
 brew update
@@ -302,7 +304,7 @@ upgrades and uninstalling; no `zap` cleanup is defined.
 | `kladje` | Calm Markdown editor with live preview; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `tweeblad` | Personal agenda that works like a paper one; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `sprokkel` | Collects the pictures of a website in a folder (beta) | macOS 26 or newer, Apple Silicon |
-| `boekblok` | Turns Word and Markdown manuscripts into checked ebooks | macOS 14 or newer, Apple Silicon and Intel |
+| `boekblok` | Ebook editor with live preview and EPUB validation | macOS 14 or newer, Apple Silicon and Intel |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
@@ -340,7 +342,7 @@ from a checkout of this tap. Omit `--publish` to test without changing GitHub.
 
 ```sh
 python3 -B tools/release_cask.py tweeblad v0.4.1 --publish
-python3 -B tools/release_cask.py boekblok v0.1.0 --publish
+python3 -B tools/release_cask.py boekblok v0.2.0 --publish
 ```
 
 With a copy of the script installed as `cyberdelia-homebrew`, use that command

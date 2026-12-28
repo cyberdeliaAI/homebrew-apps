@@ -18,7 +18,7 @@ TAP = "cyberdeliaAI/homebrew-apps"
 # Never evaluate an unreviewed recipe from the network on the release Mac.
 TEMPLATES = {
     "tweeblad": "a2e430fd20415568104ad862f807a1b5db5715cbff9515a8e74a8ca7dc69dbee",
-    "boekblok": "ac5daf73d626e9559b08a5da895d61bb3085b969d787884f4e1f444a24b66fc7",
+    "boekblok": "72665e2ebc18cbaeeafdb979cdc0ed273d54bf93f0ba45059b034943833fa1ae",
 }
 FIELDS = re.compile(r'^(  version |  sha256 (?:arm:   )?|         intel: )"([^"]+)"', re.M)
 MAC = {"arm": "arm64", "intel": "x86_64"}

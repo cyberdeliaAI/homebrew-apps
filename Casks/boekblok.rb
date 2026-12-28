@@ -8,7 +8,7 @@ cask "boekblok" do
 
   url "https://github.com/cyberdeliaAI/boekblok-releases/releases/download/v#{version}/Boekblok_#{version}_mac-#{arch}.dmg"
   name "Boekblok"
-  desc "Turns Word and Markdown manuscripts into checked ebooks"
+  desc "Ebook editor with live preview and EPUB validation"
   homepage "https://boekblok.app/"
 
   livecheck do
