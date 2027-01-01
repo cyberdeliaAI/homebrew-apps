@@ -1,6 +1,6 @@
 cask "tabfive" do
   version "1.0.4"
-  sha256 "43034e2c13abdc4a9324eb493d49ede28b6555e3072b53406ed0f83c44023e9a"
+  sha256 "166febed0f719afe3e0790a4f37da39a910acfc886d97cf7fa06c7812aca6266"
 
   url "https://github.com/cyberdeliaAI/tabfive-releases/releases/download/v#{version}/TabFive-#{version}.dmg"
   name "TabFive"
