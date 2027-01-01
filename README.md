@@ -292,6 +292,27 @@ before installing with Homebrew. Your books stay in the folders you chose. Setti
 themes and shared pages in `~/Library/Application Support/app.boekblok.desktop` survive
 upgrades and uninstalling; no `zap` cleanup is defined.
 
+## Install TabFive on macOS
+
+[TabFive](https://tabfive.app/) is a dual-pane file manager with tabs and
+keyboard shortcuts. It requires Apple silicon and macOS 12 Monterey or later.
+
+```sh
+brew install --cask cyberdeliaAI/apps/tabfive
+```
+
+Homebrew verifies the SHA-256 of the disk image from
+[TabFive releases](https://github.com/cyberdeliaAI/tabfive-releases/releases)
+and installs **TabFive.app** in Applications. If you already installed TabFive
+manually, quit it and move the existing copy aside before installing with Homebrew.
+
+To upgrade, quit TabFive and run the following commands.
+
+```sh
+brew update
+brew upgrade --cask cyberdeliaAI/apps/tabfive
+```
+
 ## Available apps
 
 | Cask | Description | Platforms |
@@ -305,6 +326,7 @@ upgrades and uninstalling; no `zap` cleanup is defined.
 | `tweeblad` | Personal agenda that works like a paper one; updates itself | macOS, universal (Apple Silicon and Intel) |
 | `sprokkel` | Collects the pictures of a website in a folder (beta) | macOS 26 or newer, Apple Silicon |
 | `boekblok` | Ebook editor with live preview and EPUB validation | macOS 14 or newer, Apple Silicon and Intel |
+| `tabfive` | Dual-pane file manager with tabs and keyboard shortcuts | macOS 12 or later, Apple silicon |
 
 For Windows and Linux, use the standalone downloads for
 [Tagcast](https://github.com/cyberdeliaAI/tagcast/releases/latest),
